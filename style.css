@@ -1,0 +1,384 @@
+/* --bg, --hero and --base (the accent) come from the chosen theme in app.js */
+:root {
+  --ink: #2a2150; --muted: #655c85; --card: #fff; --edge: #e6def4; --danger: #b3264a; --ray: rgb(255 255 255 / .6);
+  --accent: var(--base); --on-accent: #fff; --soft: color-mix(in srgb, var(--accent) 14%, var(--card)); --collar: var(--accent);
+  --spring: cubic-bezier(.3, 1.6, .5, 1); --ease: cubic-bezier(.2, .9, .3, 1);
+  color-scheme: light; accent-color: var(--accent);
+}
+.dark {
+  --ink: #f2f0ff; --muted: #b7b4da; --card: #242849; --edge: #3b4070; --danger: #ff9db3; --ray: rgb(255 255 255 / .09);
+  --accent: color-mix(in srgb, var(--base) 50%, #fff); --on-accent: #17152b; color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { background: var(--bg); scroll-padding: 60px 0 calc(env(safe-area-inset-bottom) + 96px); } /* the bar never covers what has the focus */
+body { font: 16px/1.4 ui-rounded, "SF Pro Rounded", system-ui, sans-serif; color: var(--ink); -webkit-tap-highlight-color: transparent; }
+main { position: relative; z-index: 1; max-width: 480px; min-height: 100dvh; margin: auto; padding: calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 32px); }
+main:has(+ nav:not([hidden])) { padding-bottom: calc(env(safe-area-inset-bottom) + 96px); }
+h1, h2 { line-height: 1.2; text-wrap: balance; }
+h1 { font-size: 26px; text-align: center; }
+h2 { font-size: 17px; margin: 22px 2px 10px; }
+h2.center { text-align: center; font-size: 20px; margin-top: 12px; }
+small { font-size: 13px; color: var(--muted); }
+a { color: inherit; text-decoration: none; }
+button, input, select { font: inherit; color: inherit; }
+button { border: 0; background: none; text-align: inherit; cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+h1:focus-visible { outline: none; } /* focused by code on each screen change, for screen readers */
+.sub { text-align: center; color: var(--muted); }
+.grow { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.big { font-size: 20px; }
+.hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.icon { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.drink { width: 36px; height: 43px; flex: none; }
+.cat { display: block; width: 200px; }
+
+.card { background: var(--card); border: 1.5px solid var(--edge); border-radius: 20px; box-shadow: 0 4px 14px rgb(60 30 120 / .05); }
+.primary, .soft, .plain { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 50px; padding: 10px 16px; border-radius: 18px; font-weight: 700; }
+.primary { background: var(--accent); color: var(--on-accent); }
+.soft { background: var(--soft); border: 1.5px solid color-mix(in srgb, var(--accent) 30%, transparent); }
+.primary, .soft, .card:is(a, button), .round { transition: transform .35s var(--spring); }
+.primary:active, .soft:active, .card:is(a, button):active { transform: scale(.95); }
+.round:active { transform: scale(.8); }
+.round { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
+.stack { display: grid; gap: 10px; }
+.stack + .soft { margin-top: 20px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+.row { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 68px; padding: 11px 14px; }
+.row small { display: block; }
+.row > .icon { color: var(--muted); }
+.tint { background: var(--soft); }
+
+.top { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; min-height: 48px; margin-bottom: 12px; }
+.top h1 { font-size: 20px; }
+
+/* Home */
+body:has(> .inicio) { background: linear-gradient(var(--hero), var(--bg)) no-repeat 0 0 / 100% calc(env(safe-area-inset-top) + 196px); } /* on body, to reach both edges of a wide screen */
+.hero { position: relative; margin: calc(-12px - env(safe-area-inset-top)) -16px 14px; padding-top: calc(env(safe-area-inset-top) + 22px); }
+.pet { position: relative; display: block; width: 200px; margin: auto; padding: 0; }
+.pet .cat { position: relative; width: 100%; }
+.hero > .round { position: absolute; z-index: 1; right: 10px; top: calc(env(safe-area-inset-top) + 10px); }
+.sparkles { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.sea { position: absolute; left: 0; bottom: -1px; width: 100%; pointer-events: none; mask: linear-gradient(90deg, transparent, #000 15% 85%, transparent); }
+.sea .front { fill: var(--bg); }
+.sea .wave.back { fill: #7cc4f5; opacity: .6; }
+.goal { margin-top: 14px; padding: 8px 16px 6px; }
+.goal-head { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 4px; }
+.goal-head b { display: block; font-size: 22px; line-height: 1.2; }
+.ring { position: relative; width: 200px; margin: 4px auto 0; pointer-events: none; } /* its turned square covers part of the goal button */
+.ring svg:not(.drink) { display: block; transform: rotate(135deg); }
+.ring circle { fill: none; stroke: var(--soft); stroke-width: 13; stroke-linecap: round; }
+.ring .fill { stroke: var(--accent); animation: fill 1s var(--ease); }
+@keyframes fill { from { stroke-dasharray: var(--from) 100; } }
+.ring div { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; line-height: 1.25; }
+.ring .drink { width: 66px; height: 79px; }
+.ring b { font-size: 22px; }
+@media (max-height: 700px) { .hero .pet { width: 150px; } .ring { width: 160px; } .ring .drink { width: 46px; height: 55px; } } /* short phones: the main button stays above the bar */
+.next { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; color: var(--muted); font-size: 14px; }
+.next .icon { width: 18px; }
+.list { padding: 4px 6px 4px 14px; list-style: none; }
+.list li { display: flex; align-items: center; gap: 12px; padding: 8px 0; }
+.list li + li { border-top: 1px solid var(--edge); }
+.list small { display: block; }
+.list .round { color: var(--muted); }
+
+/* Add a drink */
+.chips { display: flex; gap: 8px; margin: 0 -16px; padding: 4px 16px 10px; overflow-x: auto; scrollbar-width: none; }
+.chips a { display: flex; align-items: center; gap: 6px; flex: none; min-height: 44px; padding: 4px 14px 4px 10px; border: 1.5px solid var(--edge); border-radius: 14px; background: var(--card); font-weight: 600; font-size: 14px; }
+.chips a[aria-current] { background: var(--soft); border-color: var(--accent); }
+.chips .drink { width: 22px; height: 26px; }
+@media (min-width: 520px) { .chips { flex-wrap: wrap; } } /* a mouse can't swipe the row */
+.stage { position: relative; display: grid; place-items: center; padding: 14px 0; }
+.stage > .drink { width: 140px; height: 168px; }
+.stage.small { padding: 0; }
+.stage.small > .drink { width: 80px; height: 96px; margin-bottom: 14px; }
+.stage.small > .cat { position: relative; width: 160px; }
+.sizes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0 12px; }
+.sizes input, .option > input { position: absolute; opacity: 0; }
+.sizes span { display: grid; place-items: center; min-height: 48px; border: 1.5px solid var(--edge); border-radius: 18px; background: var(--card); font-weight: 700; }
+.sizes :checked + span { background: var(--soft); border-color: var(--accent); }
+.sizes :focus-visible + span, .option:has(> :focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+.other { display: flex; align-items: center; padding-right: 18px; margin-bottom: 18px; }
+.other input { flex: 1; min-width: 0; min-height: 48px; padding: 0 18px; border: 0; border-radius: 20px; background: none; }
+::placeholder { color: var(--muted); opacity: 1; }
+
+/* Forms */
+.fields { display: grid; gap: 14px; padding: 16px; }
+.fields .two { margin: 0; }
+.field { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+.field input, .field select { width: 100%; min-width: 0; min-height: 48px; padding: 8px 14px; border: 1.5px solid var(--edge); border-radius: 14px; background: var(--card); font-size: 16px; font-weight: 400; }
+.field input[type=color] { padding: 6px; }
+.field input:is([type=date], [type=time]) { appearance: none; } /* on iPhone they overflow their column otherwise */
+.switch { display: flex; align-items: center; gap: 12px; min-height: 48px; cursor: pointer; }
+.switch input { appearance: none; position: relative; width: 48px; height: 28px; flex: none; border-radius: 14px; background: var(--muted); cursor: pointer; transition: background .2s; }
+.switch input::after { content: ""; position: absolute; left: 3px; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--card); transition: translate .35s var(--spring); }
+.switch input:checked { background: var(--accent); }
+.switch input:checked::after { translate: 20px; }
+.recordatorio h2.center { margin-bottom: 14px; }
+.option { position: relative; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 6px 14px; cursor: pointer; }
+.option > i { display: none; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--on-accent); }
+.option > i .icon { width: 15px; stroke-width: 3; }
+.option:has(> :checked) { background: var(--soft); border-color: var(--accent); }
+.option :checked ~ i { display: grid; }
+.option [name=custom] { width: 72px; min-height: 36px; margin: 0 4px; padding: 2px 8px; border: 1.5px solid var(--edge); border-radius: 10px; background: var(--card); text-align: center; }
+.recordatorio .primary { margin: 18px 0; }
+.tip { display: grid; gap: 10px; padding: 16px; }
+
+/* Stats */
+.tabs { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 8px; }
+.tabs a { display: grid; place-items: center; min-height: 44px; border-radius: 14px; background: var(--card); border: 1.5px solid var(--edge); font-size: 14px; font-weight: 600; }
+.tabs [aria-current] { background: var(--soft); border-color: var(--accent); }
+.empty { padding: 32px 16px; text-align: center; color: var(--muted); }
+.estadisticas > .card:not(.row, .empty) { padding: 0 14px 6px; }
+.chart { overflow-x: auto; scrollbar-width: thin; padding: 42px 0 26px; }
+.plot { position: relative; height: 150px; }
+.tick, .target { position: absolute; left: 0; right: 0; height: 0; pointer-events: none; }
+.tick { border-top: 1px solid var(--edge); font-size: 11px; line-height: 14px; color: var(--muted); }
+.target { left: 40px; z-index: 1; border-top: 1.5px dashed var(--muted); }
+.bars { position: absolute; inset: 0 8px 0 44px; display: flex; }
+.bar { position: relative; flex: 1; min-width: 0; padding: 0; }
+.bar i { position: absolute; bottom: 0; left: 50%; width: min(24px, 100% - 2px); translate: -50%; border-radius: 4px 4px 0 0; background: var(--accent); opacity: .75; }
+.bar small { position: absolute; top: calc(100% + 5px); left: 50%; translate: -50%; font-size: 12px; line-height: 16px; }
+.bubble { position: absolute; z-index: 2; left: 50%; bottom: calc(100% + 8px); padding: 3px 8px; border-radius: 8px; background: var(--ink); color: var(--bg); font-size: 12px; white-space: nowrap; pointer-events: none; opacity: 0; }
+.bars:not(:has(:hover, :focus-visible)) [aria-current] .bubble, .bar:is(:hover, :focus-visible) .bubble,
+.bars:not(:has(:hover, :focus-visible)) [aria-current] i, .bar:is(:hover, :focus-visible) i { opacity: 1; }
+.bar:focus-visible { outline-offset: -2px; }
+.key { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.key i { width: 20px; border-top: 1.5px dashed var(--muted); }
+summary { padding: 12px 0; font-size: 13px; color: var(--muted); cursor: pointer; }
+table { width: 100%; font-size: 14px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 0; text-align: left; border-top: 1px solid var(--edge); }
+th:last-child, td:last-child { text-align: right; }
+.stat { display: flex; align-items: center; gap: 10px; padding: 12px; }
+.stat small, .stat b { display: block; line-height: 1.3; }
+.stat > .icon { width: 30px; height: 30px; color: var(--accent); }
+.estadisticas > .row { margin-top: 12px; }
+.meter { height: 8px; margin-top: 6px; border-radius: 4px; background: var(--soft); overflow: hidden; }
+.meter i { display: block; height: 100%; border-radius: 4px; background: var(--accent); }
+.meter.over i { background: var(--danger); }
+
+/* Goals */
+.banner { display: flex; align-items: center; justify-content: space-around; margin-top: 20px; padding: 14px 16px 0; overflow: hidden; border-radius: 20px; background: var(--hero); font-size: 20px; }
+.banner .cat { width: 150px; }
+.party { position: relative; display: grid; justify-items: center; align-content: center; gap: 6px; min-height: calc(100dvh - 44px); }
+.party > * { position: relative; }
+.party > .sparkles { position: absolute; }
+.party h1 { font-size: 32px; }
+.party .sub { color: inherit; }
+.party .pet { width: 250px; margin-top: 20px; }
+.party .stat { z-index: 1; justify-content: center; min-width: 256px; margin-top: -12px; padding: 14px; } /* wider than Glup, to cover where the drawing is cut */
+.party .primary { margin-top: 28px; }
+.cumplida { overflow: clip; } /* the turning rays are wider than a phone */
+body:has(> .cumplida) { background: linear-gradient(var(--hero), var(--bg)); }
+
+/* Settings */
+.avatar { width: 56px; height: 56px; display: grid; place-items: end center; overflow: hidden; border-radius: 50%; background: var(--hero); }
+.avatar .cat { width: 54px; }
+.settings { margin-top: 16px; padding: 4px 14px; }
+.settings > * { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 0; }
+.settings > * + * { border-top: 1px solid var(--edge); }
+.settings > * > .icon:first-child { color: var(--accent); }
+.themes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.themes button { position: relative; padding: 14px 10px 0; border: 3px solid transparent; border-radius: 20px; }
+.themes .cat { width: 100%; max-width: 150px; margin: auto; }
+.themes [aria-pressed=true] { border-color: var(--accent); }
+.themes i { display: none; position: absolute; right: 8px; bottom: 8px; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--on-accent); }
+.themes [aria-pressed=true] i { display: grid; }
+.themes i .icon { width: 18px; stroke-width: 3; }
+.accents { display: flex; justify-content: space-between; }
+.accents button { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border-radius: 50%; background: var(--c); color: transparent; }
+.dark .accents button { background: color-mix(in srgb, var(--c) 50%, #fff); }
+.accents [aria-pressed=true] { color: var(--on-accent); box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--accent); }
+
+nav { position: fixed; z-index: 2; inset: auto 0 0; display: flex; max-width: 480px; margin: auto; padding: 6px 8px calc(env(safe-area-inset-bottom) + 6px); background: var(--card); border-top: 1.5px solid var(--edge); }
+nav a { position: relative; flex: 1; display: grid; justify-items: center; gap: 2px; padding: 8px 0 6px; font-size: 12px; color: var(--muted); }
+nav [aria-current] { color: color-mix(in srgb, var(--accent) 80%, var(--ink)); font-weight: 700; }
+@media (min-width: 520px) { nav { bottom: 16px; border: 1.5px solid var(--edge); border-radius: 24px; } } /* tablets and computers: a floating bar */
+
+/* Dialogs */
+dialog { position: fixed; z-index: 4; inset: 0; width: calc(100% - 32px); max-width: 400px; margin: auto; padding: 0; border: 0; background: none; color: var(--ink); overflow: visible; }
+dialog::backdrop { background: rgb(28 20 56 / .6); backdrop-filter: blur(4px); }
+dialog form, .sheet { padding: 22px 18px 12px; border-radius: 24px; background: var(--card); }
+dialog h2 { margin: 0 0 12px; font-size: 20px; text-align: center; }
+#reminder h2 { margin-bottom: 4px; }
+#reminder > .cat { width: 190px; margin: 0 auto -53px; } /* the card hides the body: Glup peeks over its edge */
+#reminder .paws { position: absolute; left: 50%; top: -12px; width: 190px; margin-left: -95px; }
+#reminder .sheet { position: relative; padding-top: 32px; }
+.actions { margin-top: 18px; }
+#toast { position: fixed; z-index: 5; inset: auto 0 calc(env(safe-area-inset-bottom) + 88px); display: flex; align-items: center; gap: 12px; width: fit-content; max-width: calc(100% - 32px); margin: auto; padding: 12px 18px; border-radius: 16px; background: var(--ink); color: var(--bg); font-size: 14px; opacity: 0; visibility: hidden; transform: translateY(24px) scale(.9); transition: opacity .2s, visibility .2s, transform .4s var(--spring); }
+#toast.show { opacity: 1; visibility: visible; transform: none; transition-property: opacity, transform; } /* visible at once, so its button can take the focus */
+#toast button { min-height: 44px; margin: -6px 0; font-weight: 700; text-decoration: underline; }
+#toast :focus-visible { outline-color: currentColor; }
+nav[hidden] ~ #toast { bottom: calc(env(safe-area-inset-bottom) + 12px); }
+@media (max-height: 540px) { #reminder .stage { display: none; } #reminder .primary { margin-top: 14px; } } /* a phone on its side: both buttons have to fit */
+@media (max-height: 400px) { #reminder :is(.cat, .paws) { display: none; } }
+
+/* Glup */
+/* Which eyes and which mouth show */
+.cat .shut, .cat .grin, .cat:is(.joy, .jump, .sip) .open, .cat.wink .r .open, .cat.sip .lick, .cat:is(.wink, .joy, .jump):not(.sip) :is(.lips, .lick) { display: none; }
+.cat:is(.joy, .jump, .sip) .shut, .cat.wink .r .shut, .cat:is(.wink, .joy, .jump):not(.sip) .grin { display: inline; }
+
+/* Always on. The hop and the sip are added on top of these (composition), so nothing snaps when they start or end */
+.cat g { animation-composition: add; }
+.cat .tail { transform-origin: 62px 164px; animation: cat-tail 3.1s ease-in-out infinite alternate; }
+.cat .tail-tip { transform-origin: 19px 142px; animation: cat-tip 2.3s ease-in-out infinite alternate; }
+.cat .torso { transform-origin: 100px 172px; animation: cat-breathe 3.6s ease-in-out infinite; }
+.cat .arm { transform-origin: 120px 190px; animation: cat-hold 3.6s .12s ease-in-out infinite; }
+.cat .glass { transform-origin: 150.8px 157px; }
+.cat .drop { transform-origin: 100px 128px; animation: cat-dangle 2.7s ease-in-out infinite alternate; }
+.cat .head { transform-origin: 100px 114px; animation: cat-head 7.2s ease-in-out infinite; }
+.cat .open { transform-origin: 100px 83px; animation: cat-blink 8.4s infinite; }
+.cat .glint { animation: cat-glint 8.4s infinite; animation-composition: replace; }
+.cat :is(.ear-l, .ear-r) { transform-origin: 66px 48px; } /* the right ear is the left one flipped: minus is outwards in both */
+.cat .ear-r { animation: cat-ear 5.9s ease-in-out infinite; }
+@keyframes cat-tail { from { transform: rotate(-.6deg); } to { transform: rotate(4deg); } }
+@keyframes cat-tip { from { transform: rotate(-2deg); } to { transform: rotate(16deg); } }
+@keyframes cat-dangle { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@keyframes cat-breathe { 50% { transform: scale(1.012, 1.02); } }
+@keyframes cat-hold { 50% { transform: translateY(-1.2px); } }
+@keyframes cat-head { 25% { transform: translateY(-1.3px) rotate(.9deg); } 50% { transform: none; } 75% { transform: translateY(-1.3px) rotate(-1.1deg); } }
+@keyframes cat-blink { 0%, 46%, 49%, 94%, 95.5%, 97%, 98.5%, 100% { transform: none; } 47.5%, 94.8%, 97.7% { transform: scaleY(.2); } }
+@keyframes cat-glint { 0%, 46.4%, 48.8%, 94.2%, 95.4%, 97.1%, 98.4%, 100% { opacity: 1; } 47%, 48%, 94.5%, 95%, 97.4%, 98% { opacity: 0; } }
+@keyframes cat-ear { 0%, 38%, 47%, 100% { transform: none; } 40%, 44% { transform: rotate(-9deg); } 42% { transform: rotate(3deg); } }
+
+/* Hop: crouch, stretch, land */
+.cat.jump .all { transform-origin: 100px 172px; animation: cat-hop .76s ease-in-out; }
+.cat.jump .head { animation: cat-head 7.2s ease-in-out infinite, cat-nod .76s ease-in-out; }
+.cat.jump .tail-tip { animation: cat-tip 2.3s ease-in-out infinite alternate, cat-whip .76s ease-in-out; }
+.cat.jump .ear-l { animation: cat-flap .76s ease-in-out; }
+.cat.jump .ear-r { animation: cat-ear 5.9s ease-in-out infinite, cat-flap .76s ease-in-out; }
+.cat.jump .drop { animation: cat-dangle 2.7s ease-in-out infinite alternate, cat-swing .76s ease-in-out; }
+.cat.jump .hands { animation: cat-toss .76s ease-in-out; }
+@keyframes cat-toss { 17% { transform: translateY(2px); } 45% { transform: translateY(-9px); } 76% { transform: translateY(1px); } }
+.cat.joy :is(.tail, .tail-tip) { animation-duration: 1.4s; }
+.cat.joy .hands { transform: translateY(-5px); }
+.cat .sweat { animation: cat-sweat 2.6s ease-in infinite; animation-composition: replace; }
+@keyframes cat-sweat { 0%, 35% { opacity: 1; transform: none; } 75% { opacity: 0; transform: translateY(9px); } 76% { opacity: 0; transform: translateY(-4px); } 100% { opacity: 1; transform: none; } }
+.cat.sip .drop { animation: cat-dangle 2.7s ease-in-out infinite alternate, cat-glup 1.36s ease-in-out; }
+@keyframes cat-glup { 0%, 78% { transform: none; } 88% { transform: scale(1.22); } 95% { transform: scale(.96); } }
+.cat.sip .ear-l { animation: cat-relax 1.36s ease-in-out; }
+.cat.sip .ear-r { animation: cat-ear 5.9s ease-in-out infinite, cat-relax 1.36s ease-in-out; }
+@keyframes cat-relax { 36%, 66% { transform: rotate(-10deg); } }
+@keyframes cat-hop { 17% { transform: scale(1.03, .865); } 42% { transform: translateY(-1.5px) scale(.97, 1.05); } 57% { transform: translateY(-2px) scale(.985, 1.025); } 76% { transform: scale(1.025, .93); } 90% { transform: scale(.995, 1.012); } }
+@keyframes cat-nod { 17% { transform: translateY(2px) rotate(-2deg); } 45% { transform: rotate(1deg); } 76% { transform: translateY(2px) rotate(-1deg); } }
+@keyframes cat-whip { 20% { transform: rotate(-1deg); } 48% { transform: rotate(14deg); } 78% { transform: rotate(2deg); } }
+@keyframes cat-swing { 25% { transform: rotate(9deg); } 50% { transform: rotate(-8deg); } 75% { transform: rotate(5deg); } }
+@keyframes cat-flap { 17%, 28% { transform: rotate(-13deg); } 44% { transform: rotate(-5deg); } 60% { transform: rotate(4deg); } 78% { transform: rotate(-9deg); } }
+
+/* Sip: the elbow brings the glass to the mouth while the wrist keeps it almost level, two gulps, and back */
+.cat.sip .arm { animation: cat-hold 3.6s .12s ease-in-out infinite, cat-lift 1.36s ease-in-out; }
+.cat.sip .glass { animation: cat-tilt 1.36s ease-in-out; }
+.cat.sip .head { animation: cat-head 7.2s ease-in-out infinite, cat-gulp 1.36s ease-in-out; }
+@keyframes cat-lift { 9% { transform: translateY(5px) rotate(3deg); } 34%, 72% { transform: translateY(4px) rotate(-75deg); } 92% { transform: translateY(5px) rotate(2deg); } }
+@keyframes cat-tilt { 9% { transform: rotate(-3deg); } 34%, 72% { transform: rotate(65deg); } 46%, 62% { transform: rotate(57deg); } 92% { transform: rotate(-2deg); } }
+@keyframes cat-gulp { 9% { transform: rotate(1deg); } 34%, 72% { transform: translate(-1px, -1.5px) rotate(-5deg); } 44%, 56% { transform: translate(-1px, -3px) rotate(-7deg); } 50%, 62% { transform: translate(-1px, -1px) rotate(-6deg); } 84% { transform: translate(-1px, -2.5px) rotate(-6deg); } }
+
+/* Motion */
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes pop { from { transform: scale(.5); } 55% { transform: scale(1.1); } }
+@keyframes spin { to { transform: rotate(1turn); } }
+
+/* Moving liquid: --level goes from 0 (empty) to 1 (full) */
+.level { transform: translateY(calc(var(--top) + (1 - var(--level, 1)) * var(--depth))); transition: transform .7s var(--spring); }
+.wave { animation: wave 3s linear infinite; }
+.wave.back { opacity: .45; animation-duration: 4.6s; animation-direction: reverse; }
+@keyframes wave { to { transform: translateX(100px); } }
+.ring .level { animation: pour 1s var(--ease); }
+@keyframes pour { from { transform: translateY(calc(var(--top) + (1 - var(--was)) * var(--depth))); } }
+.plus { position: absolute; left: 50%; top: 24%; padding: 4px 14px; border-radius: 99px; font-size: 18px; font-weight: 800; font-style: normal; white-space: nowrap; background: var(--accent); color: var(--on-accent); box-shadow: 0 0 0 3px var(--card); opacity: 0; pointer-events: none; animation: plus 1.6s ease-out .2s; }
+@keyframes plus { from { opacity: 0; transform: translate(-50%, 20px) scale(.6); } 30% { opacity: 1; transform: translate(-50%, -24px) scale(1.15); } 70% { opacity: 1; } to { opacity: 0; transform: translate(-50%, -80px); } }
+
+/* Around Glup */
+.rest :is(.star, .float, .wave, .steam, .cat *, #bubbles i), .rest .rays::before { animation-play-state: paused; } /* nobody has touched the app for a while */
+.themes [aria-pressed=false] .cat * { animation: none; } /* six cats moving at once would be too much */
+.star { animation: twinkle 1.8s ease-in-out infinite alternate; }
+g:nth-child(2n) > .star { animation-delay: -1.1s; }
+g:nth-child(3n) > .star { animation-duration: 2.7s; }
+@keyframes twinkle { from { opacity: .45; transform: scale(.5) rotate(-25deg); } to { transform: scale(1.2) rotate(20deg); } }
+.float { animation: float 2.6s ease-in-out infinite alternate; }
+g:nth-child(2n) > .float { animation-duration: 3.4s; animation-direction: alternate-reverse; }
+@keyframes float { from { transform: translateY(7px); } to { transform: translateY(-9px); } }
+#bubbles { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+#bubbles i { position: absolute; bottom: -40px; left: var(--left); width: var(--size); height: var(--size); border: 2px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 50%; opacity: 0; animation: bubble var(--time) linear var(--wait, 0s) infinite; }
+#bubbles i:nth-child(1) { --left: 6%; --size: 18px; --time: 13s; }
+#bubbles i:nth-child(2) { --left: 21%; --size: 10px; --time: 17s; --wait: -9s; }
+#bubbles i:nth-child(3) { --left: 38%; --size: 24px; --time: 19s; --wait: -4s; }
+#bubbles i:nth-child(4) { --left: 55%; --size: 12px; --time: 14s; --wait: -11s; }
+#bubbles i:nth-child(5) { --left: 70%; --size: 20px; --time: 16s; --wait: -6s; }
+#bubbles i:nth-child(6) { --left: 83%; --size: 9px; --time: 12s; --wait: -2s; }
+#bubbles i:nth-child(7) { --left: 94%; --size: 15px; --time: 18s; --wait: -13s; }
+@keyframes bubble { 12%, 75% { opacity: .55; } to { opacity: 0; transform: translate(26px, -106vh); } }
+
+/* Shapes that fly: hearts when Glup is petted, drops after drinking, confetti at the goal */
+.burst { position: fixed; z-index: 6; pointer-events: none; }
+.burst i { position: absolute; width: var(--size); opacity: 0; animation: fly 1.1s ease-out var(--wait); }
+.burst svg, .confetti svg { display: block; }
+@keyframes fly { from { opacity: 1; transform: translate(-50%, -50%) scale(.2); } 60% { opacity: 1; } to { opacity: 0; transform: translate(calc(var(--x) - 50%), calc(var(--y) - 50%)) rotate(var(--turn)); } }
+.confetti { position: fixed; z-index: 2; inset: 0; overflow: hidden; pointer-events: none; }
+.confetti i { position: absolute; top: -30px; width: var(--size); animation: fall var(--time) linear var(--wait) 3 both; }
+@keyframes fall { to { transform: translate(var(--sway), calc(100vh + 60px)) rotate(540deg); } }
+.rays::before { content: ""; position: absolute; z-index: -1; inset: -34%; border-radius: 50%; background: repeating-conic-gradient(var(--ray) 0 10deg, transparent 0 20deg); mask: radial-gradient(closest-side, #000 45%, transparent); animation: spin 26s linear infinite; }
+
+/* Things that enter: only when the screen changes, one after the other */
+.enter main > .card, .enter .two > .card, .enter .banner, .enter .tabs > *, .enter .stack > *, .enter .list li, .enter .settings > *, .enter .themes > *, .enter .accents > *, .enter .chips > *, .enter .sizes > * { animation: rise .42s var(--ease) calc(var(--nth, 0) * 35ms) backwards; }
+.enter main :first-child { --nth: 0; } .enter main :nth-child(2) { --nth: 1; } .enter main :nth-child(3) { --nth: 2; } .enter main :nth-child(4) { --nth: 3; } .enter main :nth-child(5) { --nth: 4; } .enter main :nth-child(6) { --nth: 5; } .enter main :nth-child(n + 7) { --nth: 6; }
+.stage > .drink { transform-origin: 50% 100%; scale: calc(.84 + .16 * var(--level, 1)); transition: scale .5s var(--spring); animation: pop .5s var(--ease); }
+.stage .steam { animation: steam 2.4s ease-in-out infinite; }
+@keyframes steam { from { opacity: 0; transform: translateY(8px); } 50% { opacity: .8; } to { opacity: 0; transform: translateY(-8px); } }
+.bar i { transform-origin: bottom; animation: grow .6s var(--ease) calc(var(--at) * .5s) backwards; }
+@keyframes grow { from { transform: scaleY(0); } }
+.meter i { transform-origin: left; animation: stretch .8s var(--ease) .15s backwards; }
+@keyframes stretch { from { transform: scaleX(0); } }
+.option :checked ~ i, .themes [aria-pressed=true] i, .accents [aria-pressed=true] .icon, .enter nav [aria-current] .icon { animation: pop .4s var(--ease); }
+.sizes :checked + span { animation: nudge .35s var(--ease); }
+@keyframes nudge { 40% { transform: scale(1.07); } }
+
+/* Touch: a drop spreads from the finger */
+.primary, .soft, .row, .tabs a, .chips a, .sizes span, .option, .settings > * { position: relative; overflow: hidden; }
+.ripple { position: absolute; width: 20px; height: 20px; margin: -10px; border-radius: 50%; background: currentColor; opacity: 0; pointer-events: none; animation: ripple .6s ease-out; }
+@keyframes ripple { from { opacity: .28; } to { opacity: 0; transform: scale(18); } }
+.goal .primary::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / .38) 50%, transparent 62%); transform: translateX(-100%); animation: sheen 5s ease-in-out 1.5s infinite; }
+@keyframes sheen { 22%, 100% { transform: translateX(100%); } }
+@media (hover: hover) { .primary:hover { filter: brightness(1.1); } .card:is(a, button):hover { border-color: var(--accent); } }
+
+/* Dialogs spring up and fade away (browsers without these features just show them; Safari takes them off the top layer before the fade ends, hence their fixed position and z-index) */
+dialog { opacity: 0; transform: translateY(46px) scale(.94); transition: opacity .2s, transform .45s var(--spring), overlay .2s allow-discrete, display .2s allow-discrete; }
+dialog::backdrop { opacity: 0; transition: opacity .2s, overlay .2s allow-discrete, display .2s allow-discrete; }
+dialog[open] { opacity: 1; transform: none; }
+dialog[open]::backdrop { opacity: 1; }
+@starting-style { dialog[open] { opacity: 0; transform: translateY(46px) scale(.94); } dialog[open]::backdrop { opacity: 0; } }
+#reminder[open] > .cat { animation: peek .8s var(--spring) .2s backwards; }
+@keyframes peek { from { transform: translateY(85%); } }
+#reminder[open] .paws { animation: grab .4s var(--spring) .55s backwards; }
+@keyframes grab { from { opacity: 0; transform: translateY(14px); } }
+#reminder .stage > .drink { animation: jiggle 3.2s ease-in-out 1s infinite; }
+@keyframes jiggle { 0%, 24%, 100% { transform: none; } 4%, 12% { transform: rotate(-6deg); } 8%, 16% { transform: rotate(6deg); } 20% { transform: rotate(-2deg); } }
+
+.rest .goal .primary::after, .rest #reminder .stage > .drink, .rest .cat :is(.open, .glint) { animation: none; } /* paused, the shine would stay half way and the eyes could stay shut */
+
+/* From one screen to the next (view transitions; without them the change is instant) */
+nav { view-transition-name: bar; }
+#toast { view-transition-name: toast; }
+nav [aria-current]::before { content: ""; position: absolute; inset: 2px 12%; border-radius: 16px; background: color-mix(in srgb, var(--accent) 14%, transparent); view-transition-name: pill; }
+::view-transition { background: var(--bg); pointer-events: none; }
+[data-move=next] { --leave: -34px; --come: 46px; }
+[data-move=back] { --leave: 34px; --come: -46px; }
+:is([data-move=next], [data-move=back])::view-transition-old(root) { animation: leave .16s ease-in both; }
+:is([data-move=next], [data-move=back])::view-transition-new(root) { animation: come .34s var(--ease) both; }
+@keyframes leave { to { opacity: 0; transform: translateX(var(--leave)); } }
+@keyframes come { from { opacity: 0; transform: translateX(var(--come)); } }
+::view-transition-group(pill) { animation-duration: .4s; animation-timing-function: cubic-bezier(.3, 1.2, .5, 1); }
+::view-transition-old(bar):only-child, ::view-transition-old(pill):only-child { animation: sink .2s ease-in both; }
+::view-transition-new(bar):only-child, ::view-transition-new(pill):only-child { animation: sink .35s cubic-bezier(.7, 0, .8, .1) reverse both; } /* backwards, a curve runs backwards too: this is --ease mirrored */
+@keyframes sink { to { opacity: 0; transform: translateY(60px); } }
+[data-move=edit] .list li { view-transition-name: var(--row); }
+[data-move=reveal]::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+[data-move=reveal]::view-transition-new(root) { animation: reveal .65s ease-in-out both; mix-blend-mode: normal; }
+@keyframes reveal { from { clip-path: circle(0 at var(--cx) var(--cy)); } to { clip-path: circle(150vmax at var(--cx) var(--cy)); } }
+
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after, ::backdrop { animation: none !important; transition: none !important; } }
+@media (forced-colors: active) { /* Windows high contrast removes the backgrounds that these are made of */
+  .switch input, .bar i, .meter, .accents button { forced-color-adjust: none; }
+  .accents [aria-pressed=false] .icon { visibility: hidden; }
+  .sizes :checked + span, .chips [aria-current], .tabs [aria-current] { border: 3px solid Highlight; }
+}
